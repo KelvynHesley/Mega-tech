@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Cliente - Mega Tech</title>
+    <style>
+        body { font-family: sans-serif; background-color: #0a0a0a; color: #00ff00; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-container { background-color: #1a1a1a; padding: 40px; border-radius: 12px; width: 400px; border: 1px solid #333; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #ccc; }
+        input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background-color: #222; color: #fff; box-sizing: border-box; }
+        button { width: 100%; background-color: #00ff00; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 6px; margin-top: 15px; cursor: pointer; }
+        button:hover { background-color: #00cc00; }
+        .voltar { display: block; text-align: center; margin-top: 15px; color: #fff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2 style="text-align: center; margin-top: 0;">Cadastro de Cliente 👾</h2>
+        <form action="/cadastro-cliente" method="POST">
+            <div class="form-group">
+                <label>Nome Completo:</label>
+                <input type="text" name="nome" required>
+            </div>
+            <div class="form-group">
+                <label>E-mail (Será o login):</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Telefone/WhatsApp:</label>
+                <input type="text" name="telefone" required>
+            </div>
+            <div class="form-group">
+                <label>Endereço de Entrega:</label>
+                <input type="text" name="endereco" required>
+            </div>
+            <div class="form-group">
+                <label>Discord (Opcional):</label>
+                <input type="text" name="discord" placeholder="Usuario#1234">
+            </div>
+            <button type="submit">Cadastrar Cliente</button>
+        </form>
+        <a href="/clientes" class="voltar">Ver Lista de Clientes</a>
+    </div>
+</body>
+</html>

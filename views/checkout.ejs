@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Mega Tech</title>
+    <style>
+        body { font-family: sans-serif; background-color: #0a0a0a; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-container { background-color: #1a1a1a; padding: 40px; border-radius: 12px; width: 400px; border: 1px solid #333; }
+        .produto-info { border-bottom: 1px solid #444; padding-bottom: 20px; margin-bottom: 20px; text-align: center; }
+        .produto-info h3 { color: #00ff00; margin: 5px 0; }
+        label { display: block; margin-bottom: 5px; color: #ccc; }
+        input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #444; background-color: #222; color: #fff; margin-bottom: 15px; box-sizing: border-box; }
+        button { width: 100%; background-color: #00ff00; color: #000; border: none; padding: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        button:hover { background-color: #00cc00; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Checkout 🛒</h2>
+        
+        <div class="produto-info">
+            <h3><%= produto.partitionKey %> <%= produto.rowKey %></h3>
+            <p>Valor unitário: R$ <%= produto.valor.toFixed(2) %></p>
+            <p style="font-size: 0.9em; color: #aaa;">Estoque disponível: <%= produto.quantidade %> un.</p>
+        </div>
+
+        <form action="/checkout" method="POST">
+            <input type="hidden" name="marca" value="<%= produto.partitionKey %>">
+            <input type="hidden" name="modelo" value="<%= produto.rowKey %>">
+
+            <label>Seu E-mail (Já cadastrado):</label>
+            <input type="email" name="emailCliente" required placeholder="email@cliente.com">
+
+            <label>Quantidade:</label>
+            <input type="number" name="quantidadeComprada" min="1" max="<%= produto.quantidade %>" required value="1">
+
+            <label>Forma de Pagamento:</label>
+            <select name="pagamento" required>
+                <option value="PIX">PIX (10% de Desconto)</option>
+                <option value="Cartão de Crédito">Cartão de Crédito</option>
+                <option value="Boleto">Boleto Bancário</option>
+            </select>
+
+            <label>Forma de Entrega:</label>
+            <select name="entrega" required>
+                <option value="Retirada Presencial">Retirada Presencial</option>
+                <option value="Sedex">Entrega Rápida (Sedex)</option>
+            </select>
+
+            <button type="submit">Finalizar Pedido</button>
+        </form>
+        <a href="/" style="display: block; text-align: center; margin-top: 15px; color: #fff; text-decoration: none;">Cancelar e Voltar</a>
+    </div>
+</body>
+</html>

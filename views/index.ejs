@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Tech - Equipamentos de Alta Performance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            margin: 0;
+            padding: 0; /* Removido o padding geral para a navbar colar no topo se precisarmos */
+        }
+        
+        /* === ESTILOS DA NAVBAR === */
+        header {
+            text-align: center;
+            padding: 30px 20px 20px 20px;
+            background-color: #111;
+        }
+        h1 {
+            color: #00ff00;
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background-color: #1a1a1a;
+            padding: 15px 20px;
+            border-bottom: 2px solid #00ff00;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Garante responsividade no celular */
+        }
+        .navbar a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: 0.3s;
+            background-color: #222;
+            border: 1px solid #333;
+        }
+        .navbar a:hover, .navbar a.ativo {
+            background-color: #00ff00;
+            color: #000;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        /* === RESTO DO CONTEÚDO === */
+        .conteudo-principal {
+            padding: 0 20px 40px 20px;
+        }
+        .barra-busca {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 0 auto 30px auto;
+            max-width: 1200px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            border: 1px solid #333;
+        }
+        .barra-busca input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #222;
+            color: #fff;
+            flex: 1;
+            min-width: 200px;
+        }
+        .barra-busca button {
+            background-color: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .barra-busca button:hover { background-color: #00cc00; }
+        .btn-limpar {
+            background-color: #444;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .btn-limpar:hover { background-color: #555; }
+        
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card-produto {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-produto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 0, 0.2);
+            border-color: #00ff00;
+        }
+        .imagem-produto { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+        .marca { color: #aaa; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+        .modelo { font-size: 1.2em; margin: 10px 0; color: #fff; }
+        .preco { font-size: 1.5em; color: #00ff00; font-weight: bold; margin: 10px 0; }
+        .estoque { font-size: 0.9em; color: #ccc; margin-bottom: 15px; }
+        
+        .btn-comprar {
+            background-color: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            width: 100%;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-comprar:hover { background-color: #00cc00; }
+        .btn-editar {
+            background-color: #ffaa00;
+            color: #000;
+            text-decoration: none;
+            padding: 8px 15px;
+            width: 100%;
+            display: inline-block;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        .btn-editar:hover { background-color: #cc8800; }
+        .btn-excluir {
+            background-color: #ff3333;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            width: 100%;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-excluir:hover { background-color: #cc0000; }
+        .sem-produtos { text-align: center; grid-column: 1 / -1; color: #888; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MEGA TECH ⚡</h1>
+        <p>Venda e Locação de Setup</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="/" class="ativo">🏠 Vitrine</a>
+        <a href="/clientes">👥 Painel de Clientes</a>
+        <a href="/cadastro-produto">💻 Adicionar Equipamento</a>
+        <a href="/cadastro-cliente">👤 Adicionar Cliente</a>
+    </nav>
+
+    <div class="conteudo-principal">
+        <form class="barra-busca" action="/" method="GET">
+            <input type="text" name="marca" placeholder="Buscar por Marca" value="<%= filtros.marca %>">
+            <input type="text" name="modelo" placeholder="Buscar por Modelo" value="<%= filtros.modelo %>">
+            <input type="number" step="0.01" name="preco" placeholder="Preço Máximo (R$)" value="<%= filtros.preco %>">
+            <button type="submit">Filtrar 🔍</button>
+            <a href="/" class="btn-limpar">Limpar</a>
+        </form>
+
+        <div class="grid-produtos">
+            <% if (produtos.length > 0) { %>
+                <% produtos.forEach(function(produto) { %>
+                    <div class="card-produto">
+                        <img src="<%= produto.fotoUrl %>" alt="Imagem de <%= produto.modelo %>" class="imagem-produto">
+                        <div class="marca"><%= produto.partitionKey %></div>
+                        <div class="modelo"><%= produto.rowKey %></div>
+                        <div class="preco">R$ <%= produto.valor.toFixed(2) %></div>
+                        <div class="estoque">Disponível: <%= produto.quantidade %> un.</div>
+                        <a href="/checkout?marca=<%= produto.partitionKey %>&modelo=<%= produto.rowKey %>" class="btn-comprar" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">Alugar / Comprar</a>
+                        <a href="/editar-produto?marca=<%= produto.partitionKey %>&modelo=<%= produto.rowKey %>" class="btn-editar">Editar ✏️</a>
+                        <form action="/excluir-produto" method="POST" onsubmit="return confirm('Tem certeza que deseja apagar essa máquina do sistema?');">
+                            <input type="hidden" name="marca" value="<%= produto.partitionKey %>">
+                            <input type="hidden" name="modelo" value="<%= produto.rowKey %>">
+                            <button type="submit" class="btn-excluir">Excluir 🗑️</button>
+                        </form>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="sem-produtos">
+                    <h2>Nenhum equipamento encontrado.</h2>
+                    <p>Acesse <a href="/cadastro-produto" style="color:#00ff00;">Adicionar Equipamento</a> para inserir novos produtos no banco.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+</body>
+</html>

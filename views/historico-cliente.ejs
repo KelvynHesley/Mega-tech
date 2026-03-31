@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Cliente</title>
+    <style>
+        body { font-family: sans-serif; background-color: #0a0a0a; color: #fff; padding: 20px; }
+        header { text-align: center; border-bottom: 2px solid #00ff00; padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { color: #00ff00; margin: 0; }
+        .container { max-width: 800px; margin: 0 auto; background-color: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+        .pedido-card { border: 1px solid #444; padding: 15px; margin-bottom: 15px; border-radius: 5px; background-color: #222; }
+        .pedido-card strong { color: #00ff00; }
+        .btn-voltar { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #444; color: #fff; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Histórico de Pedidos 📜</h1>
+        <p>Cliente: <%= email %></p>
+    </header>
+
+    <div class="container">
+        <% if (historico.length > 0) { %>
+            <% historico.forEach(pedido => { %>
+                <div class="pedido-card">
+                    <p><strong>Pedido ID:</strong> <%= pedido.rowKey %></p>
+                    <p><strong>Equipamento:</strong> <%= pedido.marca %> <%= pedido.modelo %></p>
+                    <p><strong>Data:</strong> <%= pedido.dataHora %> | <strong>Quantidade:</strong> <%= pedido.quantidade %></p>
+                    <p><strong>Pagamento:</strong> <%= pedido.metodoPagamento %> | <strong>Entrega:</strong> <%= pedido.metodoEntrega %></p>
+                    <p><strong>Valor Total:</strong> R$ <%= pedido.valorTotal.toFixed(2) %></p>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p style="text-align: center; color: #aaa;">Nenhum pedido registrado para este e-mail ainda.</p>
+        <% } %>
+
+        <a href="/clientes" class="btn-voltar">⬅ Voltar para Clientes</a>
+    </div>
+</body>
+</html>
